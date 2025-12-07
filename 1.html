@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+    /* 전체 페이지 스타일: 어두운 음지 사이트 분위기 */
+    body {
+        background-color: #0f0f0f;
+        color: #b0b0b0;
+        font-family: 'Gulim', 'Dotum', sans-serif; /* 2012년 감성 폰트 */
+        margin: 0;
+        padding: 20px;
+        line-height: 1.8;
+    }
+
+    /* 경고 문구 스타일 */
+    .warning-banner {
+        background-color: #cc0000;
+        color: #ffffff;
+        text-align: center;
+        padding: 15px;
+        font-weight: bold;
+        font-size: 1.2em;
+        border: 3px solid #ff3333;
+        margin-bottom: 30px;
+        animation: blink 1.5s infinite;
+    }
+    @keyframes blink {
+        0% { opacity: 1; }
+        50% { opacity: 0.7; }
+        100% { opacity: 1; }
+    }
+
+    /* 카페 컨테이너 */
+    .cafe-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: #1a1a1a;
+        border: 1px solid #333;
+        box-shadow: 0 0 20px rgba(0,0,0,0.9);
+    }
+
+    /* 헤더 */
+    .cafe-header {
+        background: linear-gradient(to bottom, #2b0a0a, #1a0505);
+        padding: 15px 20px;
+        border-bottom: 2px solid #800000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .cafe-name {
+        font-family: 'Batang', serif;
+        font-size: 18px;
+        color: #ffcccc;
+        font-weight: bold;
+    }
+
+    /* 게시글 정보 */
+    .post-meta {
+        background-color: #222;
+        padding: 10px 20px;
+        border-bottom: 1px solid #333;
+        font-size: 12px;
+        color: #666;
+    }
+    .post-title {
+        font-size: 16px;
+        color: #e6e6e6;
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+    }
+    .nickname {
+        color: #ff6666;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    /* 본문 스타일 */
+    .content {
+        padding: 40px;
+        font-size: 14px;
+        color: #dcdcdc;
+    }
+    .narrative {
+        margin-bottom: 20px;
+        text-align: justify;
+    }
+    
+    /* 대사 스타일 (대본 형식) */
+    .script-box {
+        background-color: #252525;
+        border-left: 4px solid #8b0000;
+        padding: 15px;
+        margin: 20px 0;
+        font-family: 'Malgun Gothic', sans-serif;
+    }
+    .char-name {
+        font-weight: bold;
+        display: inline-block;
+        width: 80px;
+        margin-right: 10px;
+    }
+    .semi-name { color: #ffb3b3; } /* 손세미 색상 */
+    .chang-name { color: #99ccff; } /* 최창환 색상 */
+    .friend-name { color: #ccff99; } /* 친구 색상 */
+    .line { color: #fff; }
+    .action { font-size: 0.9em; color: #aaa; font-style: italic; }
+
+    /* 내면 심리 강조 */
+    .inner-voice {
+        color: #ff9999;
+        font-style: italic;
+        background: rgba(139, 0, 0, 0.1);
+        padding: 2px 5px;
+    }
+
+    /* 구분선 */
+    hr.divider {
+        border: 0;
+        height: 1px;
+        background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(139, 0, 0, 0.75), rgba(0, 0, 0, 0));
+        margin: 40px 0;
+    }
+
+    /* 댓글 영역 (펨코/디시 스타일) */
+    .comment-section {
+        background-color: #161616;
+        padding: 20px;
+        border-top: 2px solid #333;
+    }
+    .comment-header {
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #eee;
+        font-size: 14px;
+    }
+    .comment-row {
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #2a2a2a;
+        font-size: 13px;
+    }
+    .reply-row {
+        margin-left: 30px;
+        padding: 10px;
+        background-color: #1f1f1f;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        border-left: 3px solid #555;
+    }
+    .cmt-nick { font-weight: bold; color: #ccc; cursor: pointer; }
+    .cmt-nick.male { color: #66b3ff; }
+    .cmt-nick.female { color: #ff99cc; }
+    .cmt-time { font-size: 11px; color: #555; margin-left: 5px; }
+    .cmt-content { display: block; margin-top: 5px; color: #ddd; }
+</style>
+</head>
+<body>
+
+<!-- 19금 경고 배너 -->
+<div class="warning-banner">
+    [WARNING] 본 게시물은 19세 미만 청소년의 열람을 엄격히 금지합니다.<br>
+    노골적인 성적 묘사와 비도덕적인 내용이 포함되어 있습니다.
+</div>
+
+<div class="cafe-wrapper">
+    <!-- 카페 헤더 -->
+    <div class="cafe-header">
+        <span class="cafe-name">☕ 선생님 사랑해요 [Teacher's Secret Love]</span>
+        <span style="font-size:12px; color:#888;">Since 2008.05.15</span>
+    </div>
+
+    <!-- 게시글 정보 -->
+    <div class="post-meta">
+        <span class="post-title">[실화/회고] 교회 제자였던 19살 그놈... 그리고 27살 초임 여교사였던 나 (긴글주의)</span>
+        <br>
+        작성자: <span class="nickname">83여교사</span> | 작성일: 2012.03.14 23:45 | 조회수: 3,421
+    </div>
+
+    <!-- 본문 내용 -->
+    <div class="content">
+        <p class="narrative">
+            안녕하세요, 회원님들...^^;<br>
+            가입 인사가 좀 늦었네요. 닉네임 보고 놀라셨죠? 네, 맞아요. 저는 83년생, 올해로 서른이 된 현직 여교사입니다.
+        </p>
+        <p class="narrative">
+            사실 이런 곳에 글을 남기는 게 맞나 싶어서 손이 다 떨리네요. 
+            학교에서는 아이들에게 도덕을 가르치고, 부모님들 앞에서는 세상에서 가장 단아하고 교양 있는 척 미소를 짓는 저니까요... 
+            하지만, 제 안에는 아무에게도 말 못한, 아니 말해서는 안 될 <strong>'더러운 욕망'</strong>이 꿈틀거리고 있어요. 
+            익명의 힘을 빌려, 3년 전 제 인생을 송두리째 흔들어놓았던 그 위험했던 봄날의 기억을 꺼내보려 합니다.
+        </p>
+        <p class="narrative">
+            저를 욕하셔도 좋아요. 저... 사실은 겉으로만 고고한 척했지, 속은 웬만한 남자들보다 더 음탕하게 젖어 있었거든요...^^ 
+            그것도 8살이나 어린, 제가 가르치던 교회 제자 놈에게 말이에요.
+        </p>
+
+        <hr class="divider">
+
+        <h3 style="color:#d4af37; text-align:center; font-family:'Batang';">🍎 햇살 아래 드리운 경계</h3>
+
+        <p class="narrative">
+            2009년 3월, 대구의 봄은 유난히도 따뜻했어요.<br>
+            제가 다니던 '대구서광교회' 앞마당은 주일 오후의 나른함으로 가득 차 있었죠.<br>
+            저는 당시 27살. 임용고시에 합격해 초등학교 발령을 받은 지 얼마 안 된, 그야말로 '병아리 선생님'이었어요. 
+            교회에서는 고등부 교사를 맡고 있었는데, 다들 저보고 "선생님은 참 천사 같아요", "어쩜 그렇게 단아하세요?"라며 칭찬하곤 했죠.<br>
+            저는 그 칭찬이 좋으면서도, 한편으로는 가증스러웠어요. 
+            긴 생머리에 무릎 아래로 내려오는 플레어 스커트, 목 끝까지 잠근 블라우스... 
+            그 단정한 옷차림 속에 갇힌 제 몸은, 사실 누군가가 거칠게 다루어 주길 기다리며 잔뜩 달아올라 있었으니까요.
+        </p>
+        <p class="narrative">
+            그날도 친구 경미와 마당에 서서, 잔디밭에서 공을 차는 고등부 남자애들을 보고 있었어요. 
+            땀 흘리는 10대 소년들. 
+            하지만 제 시선은 그 건강한 무리가 아니라, 구석진 그늘에 홀로 박혀 있는 <strong>'최창환'</strong>에게 꽂혀 있었어요.
+        </p>
+        <p class="narrative">
+            최창환. 19살. 고3.<br>
+            그 아이는... 달랐어요. 초등학교에서 제가 가르치는, 말 잘 듣고 뽀송뽀송한 코흘리개들과는 차원이 다른 '수컷'의 냄새가 났거든요.
+            키는 180이 훌쩍 넘었고, 교복 셔츠 소매를 걷어올린 팔뚝엔 핏줄이 불거져 있었어요. 
+            무엇보다 그 눈빛. 반항기가 서려 있으면서도 어딘가 공허한, 사람을 꿰뚫어 보는 듯한 그 눈이 저를 미치게 했어요.
+        </p>
+        <p class="narrative">
+            <span class="inner-voice">
+                '미쳤어, 손세미. 너 선생이야. 초등학교 선생님이라고. 쟤는 고등학생이고, 너랑 8살 차이나 나는 애야. 
+                근데 왜... 쟤만 보면 허벅지 안쪽이 간지러운 거지? 저 거친 손으로 내 단정한 블라우스 단추를 다 뜯어버렸으면 좋겠어...'
+            </span>
+        </p>
+        <p class="narrative">
+            스스로의 음란한 상상에 얼굴이 붉어질 때쯤, 옆에 있던 경미가 제 팔을 툭 쳤어요.
+        </p>
+
+        <div class="script-box">
+            <div>
+                <span class="char-name friend-name">권경미</span>
+                <span class="line">야, 손세미. 너 침 흐르겠다? 아주 눈으로 최창환을 벗겨 먹네, 먹어.</span>
+            </div>
+            <div style="margin-top:10px;">
+                <span class="char-name semi-name">손세미</span>
+                <span class="action">(화들짝 놀라며 얼굴이 홍당무처럼 달아오른다)</span><br>
+                <span class="line">뭐, 뭐라는 거야! 아, 아니야... 그냥 쟤가 혼자 있길래, 교사로서 걱정돼서...</span>
+            </div>
+            <div style="margin-top:10px;">
+                <span class="char-name friend-name">권경미</span>
+                <span class="line">교사로서? 웃기고 있네. 야, 정신 차려. 쟤 소문 안 좋아.</span>
+            </div>
+            <div style="margin-top:10px;">
+                <span class="char-name semi-name">손세미</span>
+                <span class="line">소문...? 무슨 소문?</span>
+            </div>
+            <div style="margin-top:10px;">
+                <span class="char-name friend-name">권경미</span>
+                <span class="action">(목소리를 낮추며)</span><br>
+                <span class="line">쟤, 여자 엄청 밝힌대. 교회 여자애들 몇 명은 벌써 쟤랑 잤다는 얘기도 있어. 
+                나이만 어리지 하는 짓은 완전 선수라더라. 너처럼 순진한 척하는 선생님들이 딱 쟤 먹잇감이라고. 조심해.</span>
+            </div>
+        </div>
+
+        <p class="narrative">
+            '먹잇감'이라니... 경미의 그 천박한 단어 선택이 제 귓가에 끈적하게 달라붙었어요.<br>
+            보통의 교사라면 불쾌해야 했겠죠. 하지만 저는... 그 말을 듣는 순간, 아랫배가 찌릿하게 저려왔어요. 
+            27살의 정숙한 여교사가 19살의 위험한 제자에게 사냥당한다. 
+            상상만으로도 속옷이 축축해지는 기분이었어요... 저, 진짜 변태인가 봐요...ㅠㅠ
+        </p>
+        <p class="narrative">
+            그때, 마치 제 더러운 속마음을 들은 것처럼 창환이가 고개를 돌려 저를 똑바로 쳐다봤어요. 
+            그리고 벽에서 등을 떼고는, 느긋한 걸음으로 저에게 다가오기 시작했죠.
+            도망쳐야 한다는 이성과, 그에게 가까이 가고 싶다는 본능이 머릿속에서 전쟁을 일으켰어요.
+        </p>
